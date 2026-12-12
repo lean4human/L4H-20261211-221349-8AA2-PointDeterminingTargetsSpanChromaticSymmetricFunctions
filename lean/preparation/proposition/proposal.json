@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\in\\mathbb{Z}_{\\ge 0}$, fix a simple graph $H$ on $n$ vertices.",
+      "id": "equal_order_quantifiers",
+      "lean_fragment": "∀ (n : ℕ) (H : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $N_H(u)\\ne N_H(v)$ for every pair of distinct vertices $u,v\\in V(H)$, then",
+      "id": "point_determination",
+      "lean_fragment": "Function.Injective H.neighborSet → linPiersonSpans H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source and target are finite undirected simple graphs. The open neighborhood is $N_H(u)=\\{w\\in V(H):uw\\in E(H)\\}$. With $[n]=\\{1,\\ldots,n\\}$, the labeling sum is\n$$\nX_G^H(x_1,\\ldots,x_n)\n=\\sum_{f\\colon G\\to H}\\ \\sum_{\\phi\\colon V(H)\\xrightarrow{\\sim}[n]}\n  \\prod_{v\\in V(G)}x_{\\phi(f(v))},\n$$\nwhere $f$ runs over all edge-preserving vertex maps and $\\phi$ runs over all bijections.",
+      "id": "labeling_sum",
+      "lean_fragment": "noncomputable def linPiersonHChromatic {n : ℕ} (H G : SimpleGraph (Fin n)) :\n    MvPolynomial (Fin (Fintype.card (Fin n))) ℚ := by\n  classical\n  let _ := Fintype.ofFinite (G →g H)\n  exact ∑ f : G →g H, ∑ e : Fin n ≃ Fin (Fintype.card (Fin n)),\n    ∏ v : Fin n, MvPolynomial.X (e (f v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The homogeneous symmetric polynomial is read as a symmetric function by its monomial symmetric function coefficients. Every partition of $n$ fits in $n$ variables.",
+      "id": "partition_coordinates",
+      "lean_fragment": "noncomputable def linPiersonPartitionExponent {n : ℕ} (p : n.Partition) :\n    Fin (Fintype.card (Fin n)) → ℕ := by\n  let m := Fintype.card (Fin n)\n  let padded := Multiset.replicate (m - p.parts.card) 0 + p.parts\n  have hparts : p.parts.card ≤ n := by\n    obtain ⟨c, rfl⟩ := Nat.Partition.ofComposition_surj p\n    exact c.length_le\n  have hlength : padded.toList.length = m := by\n    rw [Multiset.length_toList]\n    change (Multiset.replicate (m - p.parts.card) 0 + p.parts).card = m\n    rw [Multiset.card_add, Multiset.card_replicate, Nat.sub_add_cancel]\n    simpa [m] using hparts\n  exact fun i => padded.toList.get (i.cast hlength.symm)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{span}_{\\mathbb{Q}}\\{X_G^H : G\\text{ is a simple graph on }n\\text{ vertices}\\}\n=\\Lambda^n_{\\mathbb{Q}}.\n$$\nHere $\\Lambda^n_{\\mathbb{Q}}$ is the full space of homogeneous symmetric functions of degree $n$ over $\\mathbb{Q}$.",
+      "id": "rational_full_span",
+      "lean_fragment": "def linPiersonSpans {n : ℕ} (H : SimpleGraph (Fin n)) : Prop :=\n  Submodule.span ℚ (Set.range (fun (G : SimpleGraph (Fin n)) (p : n.Partition) =>\n    (linPiersonHChromatic H G).coeff\n      (Finsupp.equivFunOnFinite.symm (linPiersonPartitionExponent p)))) = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0270299ef83d0d6145c08fba659ed0cfef03875",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formalizes point determination as a sufficient condition for finite simple graphs of equal order. It expresses full rational spanning through one coefficient for each integer partition of the common order.",
+      "credit": "Shao Yuan Lin and Laura Pierson posed the additional-conditions question. Nancy Mae Eagles, Angele M. Foley, Alice Huang, Elene Karangozishvili, and Annan Yu introduced the chromatic symmetric function for a fixed target and asked the earlier basis question. The Trureturing team proved the point-determination criterion using David P. Sumner’s vertex-deletion theorem.",
+      "motivation": "Lin and Pierson ask for additional conditions that let functions from source graphs of the same order span the full space for a fixed target graph. Pairwise distinct open neighborhoods give a structural condition that works across graph orders.",
+      "statement": "For every $n\\in\\mathbb{Z}_{\\ge 0}$, fix a simple graph $H$ on $n$ vertices. If $N_H(u)\\ne N_H(v)$ for every pair of distinct vertices $u,v\\in V(H)$, then\n$$\n\\operatorname{span}_{\\mathbb{Q}}\\{X_G^H : G\\text{ is a simple graph on }n\\text{ vertices}\\}\n=\\Lambda^n_{\\mathbb{Q}}.\n$$\nHere $\\Lambda^n_{\\mathbb{Q}}$ is the full space of homogeneous symmetric functions of degree $n$ over $\\mathbb{Q}$. The condition on $H$ is called point determination.",
+      "title": "Point-determining targets for spanning by H-chromatic symmetric functions"
+    },
+    "zh": {
+      "contribution": "冻结命题把点决定性形式化为同阶有限简单图张成的充分条件，并以公共阶数的整数分拆为指标，用有理系数向量表达张成全空间。",
+      "credit": "Shao Yuan Lin 与 Laura Pierson 提出了额外条件的问题。Nancy Mae Eagles、Angele M. Foley、Alice Huang、Elene Karangozishvili 与 Annan Yu 引入了固定目标图的色对称函数，并提出较早的基底问题。Trureturing 团队运用 David P. Sumner 的顶点删除定理，证明了点决定性判据。",
+      "motivation": "林与皮尔逊询问，固定目标图后，还有哪些条件可使同阶源图的色对称函数张成全空间。开邻域两两不同给出了一个适用于各阶的结构性条件。",
+      "statement": "对每个 $n\\in\\mathbb{Z}_{\\ge 0}$，固定一张有 $n$ 个顶点的简单图 $H$。若任意不同的顶点 $u,v\\in V(H)$ 都满足 $N_H(u)\\ne N_H(v)$，则\n$$\n\\operatorname{span}_{\\mathbb{Q}}\\{X_G^H : G\\text{ 是一张有 }n\\text{ 个顶点的简单图}\\}\n=\\Lambda^n_{\\mathbb{Q}}.\n$$\n其中 $\\Lambda^n_{\\mathbb{Q}}$ 是有理数域上全部 $n$ 次齐次对称函数构成的空间。满足该开邻域条件的图 $H$ 称为点决定图。",
+      "title": "使 H 色对称函数张成全空间的点决定目标图"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221349-8AA2-PointDeterminingTargetsSpanChromaticSymmetricFunctions",
+  "review_scope": {
+    "boundary_cases": "At order zero there are unique empty graph maps and empty labelings, the empty product is one, and the empty partition indexes the constant component. The singleton target also meets the hypothesis.",
+    "correspondence": {
+      "conclusion": "For each such fixed target, the family indexed by all simple source graphs of equal order spans the entire degree component over the rationals. The Lean conclusion is equality with the top submodule in partition coordinates.",
+      "correspondence": "Relabel finite graphs by the canonical finite type of the common order. Symmetry gives a single coefficient per exponent orbit, and every degree partition fits in the variables. Hence the coordinate span equals the full symmetric-function space exactly when the stated family spans.",
+      "definitions": "The manuscript and Lean both sum over all homomorphisms from the source into the target and all bijections from the target vertices onto the variable labels. Point determination refers to open neighborhoods. Padded partition exponents select the ordinary monomial coefficients.",
+      "hypotheses": "The common order is any natural number. Both graphs are finite undirected simple graphs of that order. The sole structural hypothesis is that the target open-neighborhood map is injective.",
+      "reviewer": "site-review-BOTcDT7CO6PJt-758Pf7Q7QRpmnB9dPoKzLnqX93VEw",
+      "scope": "This is the simple-graph equal-order sufficient condition answering the first part of the source question. Its positive conclusion is distinct from the second part seeking a uniform necessary-and-sufficient classification and the separate proportion question.",
+      "source_statement": "The first sentence of Question Four dot Two dot Nine on page thirty-one asks for further necessary or sufficient conditions on a fixed target of the same order as the sources. The frozen manuscript states the later point-determination answer to that request."
+    },
+    "dependencies": "The frozen target uses Mathlib for simple graphs, finite equivalences, multivariate polynomials, partitions and linear spans. The separate Solution file imports the fixed Trureturing theorem that proves the point-determination criterion.",
+    "domains": "The finite type of the common order supplies vertex labels. SimpleGraph enforces undirected edges without loops, and the rational field is the scalar ring for the coefficient space.",
+    "nonvacuity": "Complete graphs satisfy point determination at every order. At order at least seven, simple paths provide examples outside the positive equal-order constructions highlighted in the source.",
+    "preparer": "site-publication-c0270299ef83d0d6145c08fba659ed0cfef03875",
+    "reviewer": "site-review-BOTcDT7CO6PJt-758Pf7Q7QRpmnB9dPoKzLnqX93VEw",
+    "source_sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f",
+    "target_digest": "2caa44c5236d5594b6f4dda026b53ec8d53b5400a2f13f41a66721b29073817d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shao Yuan Lin",
+      "Laura Pierson"
+    ],
+    "locator": "Page thirty-one, first part of Question Four dot Two dot Nine, on additional necessary or sufficient conditions. The Trureturing blueprint records the proof of the point-determination criterion in Theorem One dot Fourteen.",
+    "path": "README.md",
+    "prior_credit": "Shao Yuan Lin and Laura Pierson posed the question about further conditions. Nancy Mae Eagles, Angele M. Foley, Alice Huang, Elene Karangozishvili, and Annan Yu introduced the labeling sum and asked the earlier fixed target basis question. The Trureturing team proved the point-determination criterion, using David P. Sumner’s deletion theorem for point-determining graphs.",
+    "revision": "c0270299ef83d0d6145c08fba659ed0cfef03875",
+    "sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f"
+  },
+  "source_digest": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f",
+  "sources": {
+    "README.md": {
+      "sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.LinearAlgebra.Pi\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped BigOperators\n\n/-- The H-chromatic labeling sum in one variable for each vertex of H. -/\nnoncomputable def linPiersonHChromatic {n : ℕ} (H G : SimpleGraph (Fin n)) :\n    MvPolynomial (Fin (Fintype.card (Fin n))) ℚ := by\n  classical\n  let _ := Fintype.ofFinite (G →g H)\n  exact ∑ f : G →g H, ∑ e : Fin n ≃ Fin (Fintype.card (Fin n)),\n    ∏ v : Fin n, MvPolynomial.X (e (f v))\n\n/-- A representative exponent vector for p, padded by zeros for the unused variables. -/\nnoncomputable def linPiersonPartitionExponent {n : ℕ} (p : n.Partition) :\n    Fin (Fintype.card (Fin n)) → ℕ := by\n  let m := Fintype.card (Fin n)\n  let padded := Multiset.replicate (m - p.parts.card) 0 + p.parts\n  have hparts : p.parts.card ≤ n := by\n    obtain ⟨c, rfl⟩ := Nat.Partition.ofComposition_surj p\n    exact c.length_le\n  have hlength : padded.toList.length = m := by\n    rw [Multiset.length_toList]\n    change (Multiset.replicate (m - p.parts.card) 0 + p.parts).card = m\n    rw [Multiset.card_add, Multiset.card_replicate, Nat.sub_add_cancel]\n    simpa [m] using hparts\n  exact fun i => padded.toList.get (i.cast hlength.symm)\n\n/-- The rational coefficient rows span the space indexed by the partitions of n. -/\ndef linPiersonSpans {n : ℕ} (H : SimpleGraph (Fin n)) : Prop :=\n  Submodule.span ℚ (Set.range (fun (G : SimpleGraph (Fin n)) (p : n.Partition) =>\n    (linPiersonHChromatic H G).coeff\n      (Finsupp.equivFunOnFinite.symm (linPiersonPartitionExponent p)))) = ⊤\n\n/-- Point determination suffices for full spanning by equal-order source graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H : SimpleGraph (Fin n)),\n    Function.Injective H.neighborSet → linPiersonSpans H\n",
+    "state": "preparing",
+    "target_digest": "2caa44c5236d5594b6f4dda026b53ec8d53b5400a2f13f41a66721b29073817d"
+  },
+  "target_id": "proposition"
+}

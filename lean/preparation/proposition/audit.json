@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes the empty finite type and the one-vertex type. Their positive cases are well defined by the same formulas.",
+      "clause": "equal_order_quantifiers",
+      "conclusion": "Fixing the target before taking the span over source graphs implements the order of choices used in the source question.",
+      "definitions": "A bijection from any finite vertex set of the given order to the canonical finite type transports the simple graph and its neighborhoods. The same type indexes the source graphs.",
+      "dependencies": "Finite vertex types and simple graphs come from Mathlib. Relabeling preserves the family of homomorphism and labeling terms by bijections.",
+      "hypotheses": "Equal order is part of the vertex types rather than a separate premise. The implication then assumes injectivity of the target neighborhood function.",
+      "nonvacuity": "At every order the complete simple graph qualifies, since distinct vertices omit different vertices from their open neighborhoods.",
+      "quantifiers": "The source asks about each fixed target with an equal-order family of sources. Lean chooses an arbitrary natural order and then universally quantifies over targets on the canonical finite type.",
+      "scope_and_credit": "Lin and Pierson set the equal-order scope in their first question. The Trureturing criterion applies on that scope by specializing its degree bound to equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition holds vacuously for empty and singleton targets. In positive degree it still imposes distinct neighborhoods on every distinct pair.",
+      "clause": "point_determination",
+      "conclusion": "Injectivity is the hypothesis of a forward implication whose conclusion is full spanning. The paper already gives spanning examples with repeated open neighborhoods.",
+      "definitions": "The neighborhood consists of vertices adjacent to the given vertex. The Lean neighborSet function uses the adjacency relation of the SimpleGraph target.",
+      "dependencies": "Mathlib supplies the graph neighborhood and Function.Injective. The registered upstream proof uses Sumner’s deletion theorem for finite point-determining graphs.",
+      "hypotheses": "The premises compare open neighborhoods of distinct vertices, with no requirement on closed neighborhoods, connectedness or minimum degree.",
+      "nonvacuity": "The graph consisting of one edge has different singleton open neighborhoods. Longer paths also give noncomplete point-determining targets.",
+      "quantifiers": "Injectivity ranges over every pair of vertices of the fixed target and means that equality of their open neighborhoods forces equality of the vertices.",
+      "scope_and_credit": "Point determination is the specific sufficient condition supplied by the Trureturing proof for the first request of Lin and Pierson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the two empty graphs the sums each have one term and the product is empty. If a homomorphism set is empty, its outer sum is zero.",
+      "clause": "labeling_sum",
+      "conclusion": "The Lean multivariate polynomial is the labeling sum of the manuscript after the labels are renumbered. Permuting the variable labels permutes the labeling sum.",
+      "definitions": "The Lean homomorphism preserves adjacency, the finite equivalence gives a bijective labeling, and the product selects the variable indexed by the labeled image of each source vertex.",
+      "dependencies": "Finite homomorphism and equivalence types supply the summation indices. Mathlib multivariate polynomial variables implement the monomial products over the rationals.",
+      "hypotheses": "Both graphs are simple and finite. Bijective labeling uses exactly as many variables as there are target vertices. Source vertices may share images when the map still preserves edges.",
+      "nonvacuity": "The identity is a homomorphism when the source equals the target, so such a sum has a term and the construction gives actual coefficient rows.",
+      "quantifiers": "For each pair of source and target graphs, the first sum takes every homomorphism from the source to the target and the second takes every target labeling once.",
+      "scope_and_credit": "Eagles and coauthors introduced this definition, and Lin and Pierson restate it on pages one and two. The Lean definition retains every labeling and its multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the unique empty partition gives the empty exponent vector and selects the constant coefficient.",
+      "clause": "partition_coordinates",
+      "conclusion": "Symmetry makes the coefficients constant on the exponent orbit. Choosing one representative per partition recovers all ordinary monomial symmetric coefficients.",
+      "definitions": "The positive exponents are the multiset of partition parts and unused variables have exponent zero. Converting this finite exponent function into a finitely supported function gives the polynomial coefficient index.",
+      "dependencies": "Mathlib supplies partitions, coefficient extraction and finite support. The dossier explains how the distinct-index sum on page one repeats monomials with equal positive exponents. The resulting nonzero column scales preserve the spanning test.",
+      "hypotheses": "A partition has no more parts than its size, so all its parts fit into the number of variables provided by the equal-order hypothesis.",
+      "nonvacuity": "Every partition has a representative because padding gives exactly the number of variables. Thus the coordinates include every degree partition.",
+      "quantifiers": "The coordinates range over all integer partitions of the common order. For each coordinate one exponent vector is chosen in the full target label set.",
+      "scope_and_credit": "The manuscript uses ordinary monomial coordinates for the paper’s symmetric functions. Trureturing formalizes this same coefficient representation in its fixed spanning declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the only row has constant coefficient one, so its span is the full one-dimensional component.",
+      "clause": "rational_full_span",
+      "conclusion": "The rational span of all vectors equals the full space precisely when some family of them spans it. A spanning family can supply a basis by finite-dimensional linear algebra.",
+      "definitions": "The range is the set of coefficient vectors of the labeling sums. Top is the whole rational vector space on the integer partitions of that order.",
+      "dependencies": "The fixed theorem concludes CoefficientSpans under the same neighborhood condition. The wrapper matches the definitions and supplies the degree bound using cardinality of the canonical finite type.",
+      "hypotheses": "Only point determination is required of the target for the implication. The source graphs may be any simple graphs on the common vertex set.",
+      "nonvacuity": "The sufficient condition gives spanning for complete targets and for noncomplete point-determining targets such as long simple paths.",
+      "quantifiers": "A single target is held fixed throughout the range over all simple source graphs. Each source contributes the entire rational vector indexed by partitions of the common order.",
+      "scope_and_credit": "This is a positive theorem answering the first part of Question Four dot Two dot Nine. The uniform classification and asymptotic proportions have separate conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e66148860bdfd4c7bac4e8074289391e0f69f165b1ea0a8a5ab7563bcbb2f730",
+  "repository": "lean4human/L4H-20261211-221349-8AA2-PointDeterminingTargetsSpanChromaticSymmetricFunctions",
+  "reviewer_operation": "site-review-BOTcDT7CO6PJt-758Pf7Q7QRpmnB9dPoKzLnqX93VEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the entire frozen implication, including equal-order quantification, point determination, the labeling sum, the degree partition coordinates, and full rational spanning. The first part of Lin and Pierson’s question independently asks for further sufficient conditions. The manuscript credits the later theorem as a concrete answer in the simple-graph scope. Its hypotheses, conclusion and boundary cases agree with the fixed Lean file, and the saved Chinese statement and assumptions express the same mathematics.",
+  "source_digest": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f",
+  "target_id": "proposition"
+}

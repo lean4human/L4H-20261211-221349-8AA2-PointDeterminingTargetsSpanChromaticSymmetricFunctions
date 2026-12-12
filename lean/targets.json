@@ -24,6 +24,30 @@
           "value": "开邻域两两不同为同阶张成提供了适用于所有阶数的充分条件。例如，至少有七个顶点的简单路径都满足这一条件，为论文列举的情形补充了一族正例。"
         }
       },
+      "review": {
+        "boundary_cases": "At order zero there are unique empty graph maps and empty labelings, the empty product is one, and the empty partition indexes the constant component. The singleton target also meets the hypothesis.",
+        "correspondence": {
+          "conclusion": "For each such fixed target, the family indexed by all simple source graphs of equal order spans the entire degree component over the rationals. The Lean conclusion is equality with the top submodule in partition coordinates.",
+          "correspondence": "Relabel finite graphs by the canonical finite type of the common order. Symmetry gives a single coefficient per exponent orbit, and every degree partition fits in the variables. Hence the coordinate span equals the full symmetric-function space exactly when the stated family spans.",
+          "definitions": "The manuscript and Lean both sum over all homomorphisms from the source into the target and all bijections from the target vertices onto the variable labels. Point determination refers to open neighborhoods. Padded partition exponents select the ordinary monomial coefficients.",
+          "hypotheses": "The common order is any natural number. Both graphs are finite undirected simple graphs of that order. The sole structural hypothesis is that the target open-neighborhood map is injective.",
+          "reviewer": "site-review-BOTcDT7CO6PJt-758Pf7Q7QRpmnB9dPoKzLnqX93VEw",
+          "scope": "This is the simple-graph equal-order sufficient condition answering the first part of the source question. Its positive conclusion is distinct from the second part seeking a uniform necessary-and-sufficient classification and the separate proportion question.",
+          "source_statement": "The first sentence of Question Four dot Two dot Nine on page thirty-one asks for further necessary or sufficient conditions on a fixed target of the same order as the sources. The frozen manuscript states the later point-determination answer to that request."
+        },
+        "dependencies": "The frozen target uses Mathlib for simple graphs, finite equivalences, multivariate polynomials, partitions and linear spans. The separate Solution file imports the fixed Trureturing theorem that proves the point-determination criterion.",
+        "domains": "The finite type of the common order supplies vertex labels. SimpleGraph enforces undirected edges without loops, and the rational field is the scalar ring for the coefficient space.",
+        "evidence": {
+          "audit_sha256": "cf8bf6a6d22857bb785b4d03af1b28f2e7777b7e0828e83ab3bb5baa35ecac8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e66148860bdfd4c7bac4e8074289391e0f69f165b1ea0a8a5ab7563bcbb2f730"
+        },
+        "nonvacuity": "Complete graphs satisfy point determination at every order. At order at least seven, simple paths provide examples outside the positive equal-order constructions highlighted in the source.",
+        "preparer": "site-publication-c0270299ef83d0d6145c08fba659ed0cfef03875",
+        "reviewer": "site-review-BOTcDT7CO6PJt-758Pf7Q7QRpmnB9dPoKzLnqX93VEw",
+        "source_sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f",
+        "target_digest": "2caa44c5236d5594b6f4dda026b53ec8d53b5400a2f13f41a66721b29073817d"
+      },
       "source": {
         "authors": [
           "Shao Yuan Lin",
@@ -35,7 +59,7 @@
         "revision": "c0270299ef83d0d6145c08fba659ed0cfef03875",
         "sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2caa44c5236d5594b6f4dda026b53ec8d53b5400a2f13f41a66721b29073817d"
     }
   }

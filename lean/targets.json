@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "For every $n\\in\\mathbb{Z}_{\\ge 0}$, fix a simple graph $H$ on $n$ vertices. If $N_H(u)\\ne N_H(v)$ for every pair of distinct vertices $u,v\\in V(H)$, then\n$$\n\\operatorname{span}_{\\mathbb{Q}}\\{X_G^H : G\\text{ is a simple graph on }n\\text{ vertices}\\}\n=\\Lambda^n_{\\mathbb{Q}}.\n$$\nHere $\\Lambda^n_{\\mathbb{Q}}$ is the full space of homogeneous symmetric functions of degree $n$ over $\\mathbb{Q}$. The condition on $H$ is called point determination.",
@@ -29,11 +29,11 @@
           "Shao Yuan Lin",
           "Laura Pierson"
         ],
-        "locator": "Page thirty-one, first part of Question Four dot Two dot Nine in the paper. Theorem One dot Fourteen of the Trureturing blueprint for the proved criterion.",
+        "locator": "Page thirty-one, first part of Question Four dot Two dot Nine, on additional necessary or sufficient conditions. The Trureturing blueprint records the proof of the point-determination criterion in Theorem One dot Fourteen.",
         "path": "README.md",
         "prior_credit": "Shao Yuan Lin and Laura Pierson posed the question about further conditions. Nancy Mae Eagles, Angele M. Foley, Alice Huang, Elene Karangozishvili, and Annan Yu introduced the labeling sum and asked the earlier fixed target basis question. The Trureturing team proved the point-determination criterion, using David P. Sumner’s deletion theorem for point-determining graphs.",
-        "revision": "2c04290f543cee0b7233d652e27d9a0c5aaecf7d",
-        "sha256": "0a08a9f834517f1a23aeb01c156787708652a8271f7edb890897e322c6ce724f"
+        "revision": "c0270299ef83d0d6145c08fba659ed0cfef03875",
+        "sha256": "eaeef5c8a4a51f591452739002108ef41cca6d619b80506809f7383ac20db27f"
       },
       "state": "preparing",
       "target_digest": "2caa44c5236d5594b6f4dda026b53ec8d53b5400a2f13f41a66721b29073817d"
